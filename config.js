@@ -1,5 +1,5 @@
 // START PLAY — dados públicos do Supabase (a chave "anon" é feita para ficar no site)
 window.STARTPLAY = window.SCREENFLOW = {
-  supabaseUrl: "https://yqjmborovsgcsslbioue.supabase.co",
-  supabaseKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inlxam1ib3JvdnNnY3NzbGJpb3VlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQzMjIwNTksImV4cCI6MjEwOTg5ODA1OX0.ifZPYdgC0_USOW4Jk29Cvuy35tixKANot-CWIovC9S0"
+  supabaseUrl: "https://bdarsjapynraeqtaaxts.supabase.co",
+  supabaseKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJkYXJzamFweW5yYWVxdGFheHRzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4OTUxNzMsImV4cCI6MjExMTQ3MTE3M30.yiaw1adDa0YHNnxC80f3G8jYOjnFM_LX_0Y_K-kvyos"
 };
