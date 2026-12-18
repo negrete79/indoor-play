@@ -1,25 +1,5 @@
-// ============================================================
-//  ODONTOLOGIA BERRO — Mídia Indoor v2.0
-// ============================================================
-
-const CONFIG = {
-
-  // ── YouTube ──────────────────────────────────────────────────
-  // LIVE atual: https://www.youtube.com/live/D1B2tPnwJhU
-  // ID da live:
-  youtubePlaylistId: "D1B2tPnwJhU",
-
-  youtubeParams: "autoplay=1&loop=1&controls=0&rel=0&modestbranding=1&iv_load_policy=3&fs=0",
-
-  // ── Localização para o clima ──────────────────────────────────
-  location: {
-    name: "Igarapé, MG",
-    lat:  -20.0761,
-    lon:  -44.3025,
-  },
-
-  // ── Notícias ──────────────────────────────────────────────────
-  newsRefresh:    15 * 60 * 1000,
-  newsInterval:   10 * 1000,
-  newsPerFeed:    5,
+// START PLAY — dados públicos do Supabase (a chave "anon" é feita para ficar no site)
+window.STARTPLAY = window.SCREENFLOW = {
+  supabaseUrl: "https://yqjmborovsgcsslbioue.supabase.co",
+  supabaseKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inlxam1ib3JvdnNnY3NzbGJpb3VlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQzMjIwNTksImV4cCI6MjEwOTg5ODA1OX0.ifZPYdgC0_USOW4Jk29Cvuy35tixKANot-CWIovC9S0"
 };
