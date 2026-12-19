@@ -500,9 +500,10 @@ PAGES.financeiro = async function pageFinance() {
 };
 
 // ---------------------------------------------------------------------------
+// ---------------------------------------------------------------------------
 // AJUSTES
 // ---------------------------------------------------------------------------
-const TZS = ["America/Cuiaba", "America/Campo_Grande", "America/Porto_Velho", "America/Manaus", "America/Boa_Vista", "America/Rio_Branco", "America/Sao_Paulo", "America/Bahia", "America/Belem", "America/Fortaleza", "America/Recife", "America/Maceio", "America/Araguaina", "America/Santarem", "America/Noronha"];
+const TZS = ["America/Sao_Paulo", "America/Bahia", "America/Belem", "America/Fortaleza", "America/Recife", "America/Maceio", "America/Araguaina", "America/Santarem", "America/Noronha", "America/Campo_Grande", "America/Porto_Velho", "America/Manaus", "America/Boa_Vista", "America/Rio_Branco"];
 function alertHist(h) {
   if (!h || !h.length) return `<div class="sub small">Nenhum aviso enviado ainda.</div>`;
   return `<div class="tbl-wrap"><table><tbody>${h.map(x => `<tr><td class="small" style="white-space:nowrap">${esc(fmtDT(x.at))}</td>
@@ -516,6 +517,18 @@ function contentStatus(st) {
   return keys.map(k => { const x = st[k] || {}; return `<div style="display:flex;gap:8px;align-items:center;padding:4px 0;border-bottom:1px solid var(--line)"><b class="small" style="flex:1">${esc(CONTENT_TXT(k))}</b>
     ${x.ok_at ? `<span class="chip ok">atualizado ${ago(x.ok_at)}</span>` : `<span class="chip">${x.waiting ? "buscando…" : "sem dados"}</span>`}${x.error ? `<span class="chip warn" title="${esc(x.error)}">${esc(x.error.slice(0, 40))}</span>` : ""}</div>`; }).join("");
 }
+
+// cidades para o clima (latitude, longitude) - Sudeste + MG
+const CIDADES = [["São Paulo", -23.550, -46.633], ["Rio de Janeiro - RJ", -22.906, -43.172], ["Vitória - ES", -20.319, -40.337],
+  ["Belo Horizonte - MG", -19.919, -43.938], ["Igarapé - MG", -20.074, -44.301], ["Ibirité - MG", -20.021, -44.062], ["Contagem - MG", -19.931, -44.054], ["Betim - MG", -19.967, -44.198],
+  ["Uberlândia - MG", -18.914, -48.275], ["Uberaba - MG", -19.748, -47.931], ["Juiz de Fora - MG", -21.764, -43.350], ["Montes Claros - MG", -16.727, -43.938],
+  ["Governador Valadares - MG", -18.851, -41.949], ["Ipatinga - MG", -19.468, -42.536], ["Divinópolis - MG", -20.145, -44.890], ["Sete Lagoas - MG", -19.456, -44.244],
+  ["Poços de Caldas - MG", -21.787, -46.561], ["Patos de Minas - MG", -18.579, -46.518], ["Pouso Alegre - MG", -22.231, -45.936], ["Barbacena - MG", -21.225, -43.773],
+  ["Lavras - MG", -21.245, -44.999], ["Varginha - MG", -21.551, -45.430], ["Alfenas - MG", -21.430, -45.947], ["Ouro Preto - MG", -20.385, -43.503],
+  ["Mariana - MG", -20.378, -43.416], ["Diamantina - MG", -18.249, -43.600], ["Teófilo Otoni - MG", -17.857, -41.505], ["Araxá - MG", -19.593, -46.940],
+  ["Itajubá - MG", -22.424, -45.452], ["Passos - MG", -20.721, -46.610], ["Paracatu - MG", -17.222, -46.873], ["Unaí - MG", -16.358, -46.906],
+  ["Viçosa - MG", -20.758, -42.881], ["Itabira - MG", -19.624, -43.227], ["Conselheiro Lafaiete - MG", -20.660, -43.785], ["Sabará - MG", -19.890, -43.804],
+  ["Santa Luzia - MG", -19.769, -43.852], ["Ribeirão das Neves - MG", -19.767, -44.081], ["São João del Rei - MG", -21.135, -44.260], ["Muriaé - MG", -21.131, -42.365]];
 
 async function validateSource(id) {
   const tk = await token();
