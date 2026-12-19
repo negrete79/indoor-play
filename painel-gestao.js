@@ -525,16 +525,16 @@ async function validateSource(id) {
   return j.resultados || [];
 }
 // cidades para o clima (latitude, longitude)
-const CIDADES = [["Cuiabá", -15.601, -56.097], ["Várzea Grande", -15.646, -56.132], ["Rondonópolis", -16.470, -54.636], ["Sinop", -11.864, -55.509],
-  ["Tangará da Serra", -14.619, -57.486], ["Cáceres", -16.071, -57.682], ["Sorriso", -12.545, -55.711], ["Lucas do Rio Verde", -13.050, -55.911],
-  ["Primavera do Leste", -15.561, -54.296], ["Barra do Garças", -15.890, -52.257], ["Alta Floresta", -9.876, -56.086], ["Nova Mutum", -13.837, -56.083],
-  ["Campo Novo do Parecis", -13.675, -57.892], ["Pontes e Lacerda", -15.226, -59.335], ["Chapada dos Guimarães", -15.461, -55.750],
-  ["Campo Grande", -20.469, -54.620], ["Goiânia", -16.686, -49.264], ["Brasília", -15.794, -47.882], ["Porto Velho", -8.761, -63.900], ["São Paulo", -23.550, -46.633]];
-const MOEDAS_OP = [["USD", "Dólar"], ["EUR", "Euro"], ["GBP", "Libra"], ["ARS", "Peso argentino"], ["BTC", "Bitcoin"]];
-const LIGAS_OP = [["bra.1", "Brasileirão Série A"], ["bra.2", "Brasileirão Série B"], ["bra.copa_do_brazil", "Copa do Brasil"], ["conmebol.libertadores", "Libertadores"]];
-const KIND_TXT = { down: "TV sem sinal", reminder: "Lembrete", back: "TV voltou", test: "Teste" };
-const CONTENT_TXT = k => k === "clima" ? "Clima" : k === "cotacao" ? "Cotação" : k.startsWith("jogos:") ? "Jogos · " + ((LIGAS_OP.find(x => x[0] === k.slice(6)) || [])[1] || k.slice(6))
-  : k.startsWith("tabela:") ? "Classificação · " + ((LIGAS_OP.find(x => x[0] === k.slice(7)) || [])[1] || k.slice(7)) : k;
+const CIDADES = [["São Paulo", -23.550, -46.633], ["Rio de Janeiro - RJ", -22.906, -43.172], ["Vitória - ES", -20.319, -40.337], ["Campo Grande", -20.469, -54.620],
+  ["Belo Horizonte - MG", -19.919, -43.938], ["Igarapé - MG", -20.074, -44.301], ["Ibirité - MG", -20.021, -44.062], ["Contagem - MG", -19.931, -44.054], ["Betim - MG", -19.967, -44.198],
+  ["Uberlândia - MG", -18.914, -48.275], ["Uberaba - MG", -19.748, -47.931], ["Juiz de Fora - MG", -21.764, -43.350], ["Montes Claros - MG", -16.727, -43.938],
+  ["Governador Valadares - MG", -18.851, -41.949], ["Ipatinga - MG", -19.468, -42.536], ["Divinópolis - MG", -20.145, -44.890], ["Sete Lagoas - MG", -19.456, -44.244],
+  ["Poços de Caldas - MG", -21.787, -46.561], ["Patos de Minas - MG", -18.579, -46.518], ["Pouso Alegre - MG", -22.231, -45.936], ["Barbacena - MG", -21.225, -43.773],
+  ["Lavras - MG", -21.245, -44.999], ["Varginha - MG", -21.551, -45.430], ["Alfenas - MG", -21.430, -45.947], ["Ouro Preto - MG", -20.385, -43.503],
+  ["Mariana - MG", -20.378, -43.416], ["Diamantina - MG", -18.249, -43.600], ["Teófilo Otoni - MG", -17.857, -41.505], ["Araxá - MG", -19.593, -46.940],
+  ["Itajubá - MG", -22.424, -45.452], ["Passos - MG", -20.721, -46.610], ["Paracatu - MG", -17.222, -46.873], ["Unaí - MG", -16.358, -46.906],
+  ["Viçosa - MG", -20.758, -42.881], ["Itabira - MG", -19.624, -43.227], ["Conselheiro Lafaiete - MG", -20.660, -43.785], ["Sabará - MG", -19.890, -43.804],
+  ["Santa Luzia - MG", -19.769, -43.852], ["Ribeirão das Neves - MG", -19.767, -44.081], ["São João del Rei - MG", -21.135, -44.260], ["Muríae - MG", -21.131, -42.365]];
 
 PAGES.ajustes = async function pageSettings(arg) {
   loading();
