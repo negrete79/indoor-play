@@ -6,6 +6,17 @@ const contractEnd = c => addDays(monthAdd(c.start_date, c.contract_months), -1);
 const refTxt = ymd => new Date(ymd + "T12:00:00Z").toLocaleDateString("pt-BR", { month: "short", year: "numeric", timeZone: "UTC" }).replace(".", "");
 const digits = s => String(s || "").replace(/\D/g, "");
 const waLink = (phone, text) => { let d = digits(phone); if (d && d.length <= 11) d = "55" + d; return d ? `https://wa.me/${d}?text=${encodeURIComponent(text)}` : null; };
+// YouTube: valida o link e extrai o ID do vídeo (watch?v=, youtu.be/, shorts/, embed/)
+function ytId(url) {
+  const s = String(url || "").trim();
+  if (!s) return "";
+  const m = s.match(/(?:youtube\.com\/(?:watch\?(?:[^#&]*&)*v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,20})/);
+  return m ? m[1] : "";
+}
+// Player do YouTube: autoplay sem som, em loop, sem controles (usado quando o anúncio tem youtube_url)
+function ytEmbedSrc(id) {
+  return `https://www.youtube.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0`;
+}
 function parseMoney(s) {
   s = String(s ?? "").trim().replace(/[^\d,.-]/g, "");
   if (s.includes(",")) s = s.replace(/\./g, "").replace(",", ".");
@@ -518,7 +529,7 @@ function contentStatus(st) {
     ${x.ok_at ? `<span class="chip ok">atualizado ${ago(x.ok_at)}</span>` : `<span class="chip">${x.waiting ? "buscando…" : "sem dados"}</span>`}${x.error ? `<span class="chip warn" title="${esc(x.error)}">${esc(x.error.slice(0, 40))}</span>` : ""}</div>`; }).join("");
 }
 
-// cidades para o clima (latitude, longitude) - Sudeste + MG
+// cidades para o clima (latitude, longitude)
 const CIDADES = [["São Paulo", -23.550, -46.633], ["Rio de Janeiro - RJ", -22.906, -43.172], ["Vitória - ES", -20.319, -40.337],
   ["Belo Horizonte - MG", -19.919, -43.938], ["Igarapé - MG", -20.074, -44.301], ["Ibirité - MG", -20.021, -44.062], ["Contagem - MG", -19.931, -44.054], ["Betim - MG", -19.967, -44.198],
   ["Uberlândia - MG", -18.914, -48.275], ["Uberaba - MG", -19.748, -47.931], ["Juiz de Fora - MG", -21.764, -43.350], ["Montes Claros - MG", -16.727, -43.938],
@@ -537,18 +548,6 @@ async function validateSource(id) {
   if (!r.ok) throw new Error(j.erro || "HTTP " + r.status);
   return j.resultados || [];
 }
-// cidades para o clima (latitude, longitude)
-const CIDADES = [["São Paulo", -23.550, -46.633], ["Rio de Janeiro - RJ", -22.906, -43.172], ["Vitória - ES", -20.319, -40.337], ["Campo Grande", -20.469, -54.620],
-  ["Belo Horizonte - MG", -19.919, -43.938], ["Igarapé - MG", -20.074, -44.301], ["Ibirité - MG", -20.021, -44.062], ["Contagem - MG", -19.931, -44.054], ["Betim - MG", -19.967, -44.198],
-  ["Uberlândia - MG", -18.914, -48.275], ["Uberaba - MG", -19.748, -47.931], ["Juiz de Fora - MG", -21.764, -43.350], ["Montes Claros - MG", -16.727, -43.938],
-  ["Governador Valadares - MG", -18.851, -41.949], ["Ipatinga - MG", -19.468, -42.536], ["Divinópolis - MG", -20.145, -44.890], ["Sete Lagoas - MG", -19.456, -44.244],
-  ["Poços de Caldas - MG", -21.787, -46.561], ["Patos de Minas - MG", -18.579, -46.518], ["Pouso Alegre - MG", -22.231, -45.936], ["Barbacena - MG", -21.225, -43.773],
-  ["Lavras - MG", -21.245, -44.999], ["Varginha - MG", -21.551, -45.430], ["Alfenas - MG", -21.430, -45.947], ["Ouro Preto - MG", -20.385, -43.503],
-  ["Mariana - MG", -20.378, -43.416], ["Diamantina - MG", -18.249, -43.600], ["Teófilo Otoni - MG", -17.857, -41.505], ["Araxá - MG", -19.593, -46.940],
-  ["Itajubá - MG", -22.424, -45.452], ["Passos - MG", -20.721, -46.610], ["Paracatu - MG", -17.222, -46.873], ["Unaí - MG", -16.358, -46.906],
-  ["Viçosa - MG", -20.758, -42.881], ["Itabira - MG", -19.624, -43.227], ["Conselheiro Lafaiete - MG", -20.660, -43.785], ["Sabará - MG", -19.890, -43.804],
-  ["Santa Luzia - MG", -19.769, -43.852], ["Ribeirão das Neves - MG", -19.767, -44.081], ["São João del Rei - MG", -21.135, -44.260], ["Muríae - MG", -21.131, -42.365]];
-
 PAGES.ajustes = async function pageSettings(arg) {
   loading();
   let al = {}, hist = [], cst = {}, stor = null, bks = [];
@@ -604,7 +603,7 @@ PAGES.ajustes = async function pageSettings(arg) {
     <h2 class="sec">Conteúdo entre os anúncios</h2>
     <form id="f-ct" class="grid2c">
       <div class="box"><h3>O que mostrar</h3>
-        <div class="field"><label for="cc">Cidade do clima</label><select class="in" id="cc">${CIDADES.map(([n]) => `<option ${((s.content || {}).city || "Cuiabá") === n ? "selected" : ""}>${n}</option>`).join("")}</select></div>
+        <div class="field"><label for="ccSearch">Cidade do clima</label><input class="in" id="ccSearch" list="ccList" placeholder="Pesquisar cidade..." value="${esc((s.content || {}).city || "Belo Horizonte - MG")}"><datalist id="ccList">${CIDADES.map(([n]) => `<option value="${esc(n)}"></option>`).join("")}</datalist></div>
         <div class="field"><span class="lbl">Moedas</span><div class="checks" id="cm">${MOEDAS_OP.map(([k, t]) => { const on = ((s.content || {}).coins || ["USD", "EUR"]).includes(k); return `<label class="check ${on ? "on" : ""}"><input type="checkbox" value="${k}" ${on ? "checked" : ""} style="display:none">${t}</label>`; }).join("")}</div></div>
         <div class="field"><span class="lbl">Campeonatos</span><div class="checks" id="cl">${LIGAS_OP.map(([k, t]) => { const on = ((s.content || {}).leagues || ["bra.1", "bra.2"]).includes(k); return `<label class="check ${on ? "on" : ""}"><input type="checkbox" value="${k}" ${on ? "checked" : ""} style="display:none">${t}</label>`; }).join("")}</div></div>
         <div class="hint">Para ligar numa TV: Telas → Configurar → Entre os anúncios. A coleta é feita pelo servidor da START PLAY e dividida entre todas as TVs.</div>
@@ -713,7 +712,7 @@ PAGES.ajustes = async function pageSettings(arg) {
   ["#cm", "#cl"].forEach(id => $(id).addEventListener("change", e => { const l = e.target.closest("label"); if (l) l.classList.toggle("on", e.target.checked); }));
   $("#f-ct").addEventListener("submit", async e => {
     e.preventDefault();
-    const c = CIDADES.find(x => x[0] === $("#cc").value) || CIDADES[0];
+    const c = CIDADES.find(x => x[0] === String($("#ccSearch").value || "").trim()) || CIDADES.find(x => x[0] === ((s.content || {}).city || "")) || CIDADES[0];
     const content = { city: c[0], lat: c[1], lon: c[2], coins: $$("#cm input:checked").map(i => i.value), leagues: $$("#cl input:checked").map(i => i.value) };
     if (!content.coins.length) content.coins = ["USD"];
     $("#csv").disabled = true;
